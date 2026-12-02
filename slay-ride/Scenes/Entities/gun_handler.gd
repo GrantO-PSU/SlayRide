@@ -14,3 +14,4 @@ func shoot():
 	b  = bPreload.instantiate()
 	get_tree().current_scene.add_child(b)
 	b.global_position = $ShootMarker.global_position
+	b.rotation = $"../../..".rotation
