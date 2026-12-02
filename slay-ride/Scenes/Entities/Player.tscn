@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d2kx5uwftwxh2"]
+
+[ext_resource type="Script" uid="uid://c4opcyrqysj8p" path="res://character_body_3d.gd" id="1_3kvya"]
+[ext_resource type="Script" uid="uid://q2gaqdbpg85w" path="res://Scenes/Entities/Player/neck.gd" id="2_v402d"]
+[ext_resource type="Script" uid="uid://bqhhohsrnhrai" path="res://Scenes/Entities/gun_handler.gd" id="3_agccv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_880so"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=314410892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_3kvya")
+
+[node name="neck" type="Node3D" parent="." unique_id=1094861145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53115964, 0)
+script = ExtResource("2_v402d")
+
+[node name="Camera3D" type="Camera3D" parent="neck" unique_id=284087632]
+
+[node name="GunHandler" type="Node3D" parent="neck/Camera3D" unique_id=692622603]
+script = ExtResource("3_agccv")
+
+[node name="ShootMarker" type="Marker3D" parent="neck/Camera3D/GunHandler" unique_id=1768673982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=498147042]
+shape = SubResource("CapsuleShape3D_880so")
+
+[node name="MovementMarkers" type="Node3D" parent="." unique_id=81907853]
+
+[node name="Forward" type="Marker3D" parent="MovementMarkers" unique_id=810394104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98850846, -1.004)
+
+[node name="Left" type="Marker3D" parent="MovementMarkers" unique_id=402837956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.98850846, 0)

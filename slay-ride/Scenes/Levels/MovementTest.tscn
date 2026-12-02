@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cea4l62ywu1ht"]
+
+[ext_resource type="PackedScene" uid="uid://d2kx5uwftwxh2" path="res://Scenes/Entities/Player.tscn" id="1_bcydg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bcydg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_sk2iq"]
+sky_material = SubResource("ProceduralSkyMaterial_bcydg")
+
+[sub_resource type="Environment" id="Environment_8w0uh"]
+background_mode = 2
+sky = SubResource("Sky_sk2iq")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_880so"]
+size = Vector3(10, 0.25, 10)
+
+[node name="Node3D" type="Node3D" unique_id=4760065]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1837549398]
+environment = SubResource("Environment_8w0uh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=184227713]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1146760482]
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+mesh = SubResource("BoxMesh_880so")
+
+[node name="CharacterBody3D" parent="." unique_id=314410892 instance=ExtResource("1_bcydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6382525, 0)
